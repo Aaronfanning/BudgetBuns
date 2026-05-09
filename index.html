@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Buns – Maynooth's Best Value Burgers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F9F5EF;
+      --charcoal: #1A1A18;
+      --warm: #C8A96E;
+      --muted: #888880;
+      --light: #EDEAE3;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(249,245,239,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200,169,110,0.2);
+      transition: padding 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--warm); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--muted); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-cta {
+      background: var(--charcoal); color: var(--cream) !important;
+      padding: 0.6rem 1.4rem; border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--warm) !important; color: var(--charcoal) !important; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      padding: 8rem 4rem 4rem;
+      gap: 4rem;
+    }
+    .hero-text { max-width: 540px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--warm);
+      border: 1px solid var(--warm); padding: 0.35rem 0.9rem;
+      border-radius: 2px; margin-bottom: 1.8rem;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      letter-spacing: -0.03em;
+      opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero-title em { color: var(--warm); font-style: normal; }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+      color: var(--muted);
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.65s forwards;
+    }
+    .btn-primary {
+      background: var(--charcoal); color: var(--cream);
+      padding: 0.85rem 2rem; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+      border-radius: 2px; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--warm); color: var(--charcoal); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--charcoal);
+      padding: 0.85rem 2rem; border: 1.5px solid var(--charcoal); cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+      border-radius: 2px; text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: var(--cream); }
+
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; animation: fadeIn 1s 0.5s forwards;
+    }
+    .burger-graphic {
+      width: 380px; height: 380px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9rem;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+      position: relative;
+    }
+    .burger-graphic::before {
+      content: '';
+      position: absolute; inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(200,169,110,0.4);
+    }
+    .stat-pill {
+      position: absolute;
+      background: var(--white);
+      border-radius: 40px;
+      padding: 0.7rem 1.2rem;
+      display: flex; align-items: center; gap: 0.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-size: 0.8rem; font-weight: 500;
+    }
+    .stat-pill-1 { top: 10%; left: -5%; }
+    .stat-pill-2 { bottom: 15%; right: -5%; }
+    .stat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--charcoal);
+      display: flex; justify-content: center; gap: 0;
+    }
+    .stat-item {
+      flex: 1; max-width: 240px;
+      padding: 2rem 1.5rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--warm);
+    }
+    .stat-label {
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-top: 0.3rem;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--warm);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 900; line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .section-intro {
+      max-width: 480px; margin-top: 1rem;
+      font-size: 1rem; font-weight: 300; line-height: 1.75; color: var(--muted);
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--white); }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px; margin-top: 3.5rem;
+      background: var(--light);
+    }
+    .menu-card {
+      background: var(--white);
+      padding: 2.2rem; position: relative;
+      transition: background 0.2s;
+    }
+    .menu-card:hover { background: var(--cream); }
+    .menu-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .menu-desc {
+      font-size: 0.88rem; color: var(--muted); line-height: 1.6;
+      font-weight: 300; margin-bottom: 1.2rem;
+    }
+    .menu-price {
+      font-size: 1.2rem; font-weight: 500; color: var(--warm);
+    }
+    .menu-badge {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: var(--warm); color: var(--white);
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem; border-radius: 2px;
+    }
+    .menu-tabs {
+      display: flex; gap: 0; margin-bottom: 0; margin-top: 3rem;
+      border-bottom: 1px solid var(--light);
+    }
+    .menu-tab {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+      font-weight: 500; cursor: pointer; border: none; background: none;
+      color: var(--muted); border-bottom: 2px solid transparent;
+      margin-bottom: -1px; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .menu-tab.active { color: var(--charcoal); border-bottom-color: var(--warm); }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-image {
+      background: var(--light);
+      border-radius: 4px;
+      height: 480px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem;
+      position: relative; overflow: hidden;
+    }
+    .about-image::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+      background: linear-gradient(to top, rgba(200,169,110,0.15), transparent);
+    }
+    .about-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .about-feat {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .feat-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--light); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .feat-title { font-weight: 500; margin-bottom: 0.2rem; }
+    .feat-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+    /* ── ORDER ── */
+    #order { background: var(--charcoal); color: var(--cream); }
+    #order .section-title { color: var(--cream); }
+    .order-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3.5rem;
+      align-items: start;
+    }
+    .order-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label {
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); font-weight: 500;
+    }
+    .form-input, .form-select, .form-textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--cream); padding: 0.85rem 1rem;
+      border-radius: 2px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--warm);
+    }
+    .form-select option { background: var(--charcoal); }
+    .form-textarea { resize: vertical; min-height: 80px; }
+    .order-summary {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px; padding: 2rem;
+    }
+    .order-summary h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      margin-bottom: 1.5rem; color: var(--warm);
+    }
+    .order-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+    }
+    .order-item-qty { color: var(--warm); font-weight: 500; margin-right: 0.5rem; }
+    .order-total {
+      display: flex; justify-content: space-between;
+      margin-top: 1.2rem; font-weight: 500;
+    }
+    .order-total-price { color: var(--warm); font-size: 1.2rem; }
+    .order-note { font-size: 0.78rem; color: rgba(255,255,255,0.35); margin-top: 1rem; line-height: 1.5; }
+    .order-qty-controls {
+      display: flex; align-items: center; gap: 0.5rem; margin-top: 0.8rem;
+    }
+    .qty-btn {
+      width: 28px; height: 28px; border: 1px solid rgba(255,255,255,0.2);
+      background: none; color: var(--cream); cursor: pointer; border-radius: 2px;
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .qty-btn:hover { border-color: var(--warm); background: rgba(200,169,110,0.1); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--light); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3.5rem;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-block {}
+    .contact-block-title {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--warm); font-weight: 500; margin-bottom: 0.5rem;
+    }
+    .contact-block-text {
+      font-size: 0.95rem; line-height: 1.7; color: var(--charcoal); font-weight: 300;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-input, .contact-textarea {
+      background: var(--white); border: 1px solid rgba(26,26,24,0.12);
+      color: var(--charcoal); padding: 0.85rem 1rem;
+      border-radius: 2px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+    }
+    .contact-input:focus, .contact-textarea:focus { border-color: var(--warm); }
+    .contact-textarea { resize: vertical; min-height: 100px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.45);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.2rem;
+      font-weight: 900; color: var(--cream); text-decoration: none;
+    }
+    .footer-logo span { color: var(--warm); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--warm); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      #home { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+      .hero-visual { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      #about, .order-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { height: 240px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+      .stats-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Budget<span>Buns</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-text">
+    <span class="hero-tag">Maynooth's Best Value Burgers</span>
+    <h1 class="hero-title">Great Burgers.<br /><em>Honest</em> Prices.</h1>
+    <p class="hero-sub">Skip the queues and the overpriced combos. Budget Buns serves fresh, handmade burgers in the heart of Maynooth — without the premium price tag.</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-primary">Order Online</a>
+      <a href="#menu" class="btn-outline">See the Menu</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="burger-graphic">
+      🍔
+      <div class="stat-pill stat-pill-1"><span class="stat-dot"></span> Open from 11am</div>
+      <div class="stat-pill stat-pill-2"><span class="stat-dot"></span> Free delivery over €20</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">€5.99</div>
+    <div class="stat-label">Burgers from</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15min</div>
+    <div class="stat-label">Average wait</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Fresh ingredients</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">Maynooth</div>
+    <div class="stat-label">Locally based</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div>
+    <div class="section-label">Our Menu</div>
+    <h2 class="section-title">Built to Satisfy,<br />Priced to Please</h2>
+    <p class="section-intro">Every burger is made fresh to order using quality Irish beef and locally sourced produce.</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="filterMenu('burgers', this)">Burgers</button>
+    <button class="menu-tab" onclick="filterMenu('sides', this)">Sides</button>
+    <button class="menu-tab" onclick="filterMenu('drinks', this)">Drinks</button>
+    <button class="menu-tab" onclick="filterMenu('combos', this)">Combo Deals</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- Burgers -->
+    <div class="menu-card" data-cat="burgers">
+      <div class="menu-badge">Popular</div>
+      <div class="menu-emoji">🍔</div>
+      <div class="menu-name">The Classic Bun</div>
+      <div class="menu-desc">Smashed beef patty, cheddar, lettuce, tomato, pickles & house sauce</div>
+      <div class="menu-price">€5.99</div>
+    </div>
+    <div class="menu-card" data-cat="burgers">
+      <div class="menu-emoji">🔥</div>
+      <div class="menu-name">Spicy Bun</div>
+      <div class="menu-desc">Beef patty, jalapeños, pepper jack, sriracha mayo, crispy onions</div>
+      <div class="menu-price">€6.49</div>
+    </div>
+    <div class="menu-card" data-cat="burgers">
+      <div class="menu-badge">New</div>
+      <div class="menu-emoji">🥓</div>
+      <div class="menu-name">Bacon Deluxe</div>
+      <div class="menu-desc">Double patty, smoked bacon, caramelised onions, burger sauce</div>
+      <div class="menu-price">€7.49</div>
+    </div>
+    <div class="menu-card" data-cat="burgers">
+      <div class="menu-emoji">🌿</div>
+      <div class="menu-name">Garden Bun</div>
+      <div class="menu-desc">Plant-based patty, avocado, rocket, sun-dried tomato, vegan mayo</div>
+      <div class="menu-price">€6.49</div>
+    </div>
+    <div class="menu-card" data-cat="burgers">
+      <div class="menu-emoji">🍗</div>
+      <div class="menu-name">Crispy Chicken</div>
+      <div class="menu-desc">Buttermilk fried chicken, pickles, coleslaw, honey mustard</div>
+      <div class="menu-price">€6.99</div>
+    </div>
+    <div class="menu-card" data-cat="burgers">
+      <div class="menu-emoji">🧀</div>
+      <div class="menu-name">Triple Cheese</div>
+      <div class="menu-desc">Beef patty, cheddar, emmental, blue cheese sauce, caramelised onion</div>
+      <div class="menu-price">€7.99</div>
+    </div>
+    <!-- Sides -->
+    <div class="menu-card" data-cat="sides" style="display:none">
+      <div class="menu-emoji">🍟</div>
+      <div class="menu-name">Classic Fries</div>
+      <div class="menu-desc">Crispy golden fries with sea salt</div>
+      <div class="menu-price">€2.99</div>
+    </div>
+    <div class="menu-card" data-cat="sides" style="display:none">
+      <div class="menu-badge">Popular</div>
+      <div class="menu-emoji">🌶️</div>
+      <div class="menu-name">Seasoned Fries</div>
+      <div class="menu-desc">Tossed in our signature spice blend</div>
+      <div class="menu-price">€3.49</div>
+    </div>
+    <div class="menu-card" data-cat="sides" style="display:none">
+      <div class="menu-emoji">🧅</div>
+      <div class="menu-name">Onion Rings</div>
+      <div class="menu-desc">Beer-battered, served with dipping sauce</div>
+      <div class="menu-price">€3.49</div>
+    </div>
+    <!-- Drinks -->
+    <div class="menu-card" data-cat="drinks" style="display:none">
+      <div class="menu-emoji">🥤</div>
+      <div class="menu-name">Soft Drink</div>
+      <div class="menu-desc">Coke, Diet Coke, Sprite, Fanta</div>
+      <div class="menu-price">€1.99</div>
+    </div>
+    <div class="menu-card" data-cat="drinks" style="display:none">
+      <div class="menu-emoji">🍦</div>
+      <div class="menu-name">Milkshake</div>
+      <div class="menu-desc">Vanilla, Chocolate or Strawberry</div>
+      <div class="menu-price">€3.99</div>
+    </div>
+    <!-- Combos -->
+    <div class="menu-card" data-cat="combos" style="display:none">
+      <div class="menu-badge">Best Value</div>
+      <div class="menu-emoji">🎉</div>
+      <div class="menu-name">Classic Combo</div>
+      <div class="menu-desc">Classic Bun + Fries + Soft Drink</div>
+      <div class="menu-price">€9.49</div>
+    </div>
+    <div class="menu-card" data-cat="combos" style="display:none">
+      <div class="menu-emoji">👫</div>
+      <div class="menu-name">Pair Deal</div>
+      <div class="menu-desc">2 Classic Buns + 2 Fries + 2 Drinks</div>
+      <div class="menu-price">€16.99</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image">🧑‍🍳</div>
+  <div>
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">Maynooth Born,<br />Budget Proud</h2>
+    <p class="section-intro">We started Budget Buns because great food shouldn't cost a fortune. Based right here in Maynooth, we're your local alternative to the big chains — fresher, friendlier, and fairer on your wallet.</p>
+    <div class="about-features">
+      <div class="about-feat">
+        <div class="feat-icon">🥩</div>
+        <div>
+          <div class="feat-title">100% Irish Beef</div>
+          <div class="feat-text">Our patties are made from locally sourced Irish beef, pressed fresh daily in-house.</div>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">💰</div>
+        <div>
+          <div class="feat-title">Unbeatable Value</div>
+          <div class="feat-text">We believe everyone deserves a great burger. Our prices beat the competition without cutting corners.</div>
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">⚡</div>
+        <div>
+          <div class="feat-title">Fast & Friendly</div>
+          <div class="feat-text">In-store or online, your order is ready in 15 minutes or less. No fuss, no nonsense.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div>
+    <div class="section-label" style="color:var(--warm)">Order Online</div>
+    <h2 class="section-title">Ready in 15 Minutes</h2>
+    <p class="section-intro" style="color:rgba(255,255,255,0.5)">Place your order online and collect in-store, or get it delivered anywhere in Maynooth.</p>
+  </div>
+  <div class="order-grid">
+    <div class="order-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Doe" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+353 87 000 0000" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Order Type</label>
+        <select class="form-select" onchange="toggleAddress(this)">
+          <option value="collect">Collection (Free)</option>
+          <option value="delivery">Delivery (Free over €20)</option>
+        </select>
+      </div>
+      <div class="form-group" id="addressField" style="display:none">
+        <label class="form-label">Delivery Address</label>
+        <input class="form-input" type="text" placeholder="Street, Maynooth" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Choose Your Burger</label>
+        <select class="form-select" onchange="updateOrder(this)">
+          <option value="">— Select a burger —</option>
+          <option value="Classic Bun|5.99">The Classic Bun – €5.99</option>
+          <option value="Spicy Bun|6.49">Spicy Bun – €6.49</option>
+          <option value="Bacon Deluxe|7.49">Bacon Deluxe – €7.49</option>
+          <option value="Garden Bun|6.49">Garden Bun – €6.49</option>
+          <option value="Crispy Chicken|6.99">Crispy Chicken – €6.99</option>
+          <option value="Triple Cheese|7.99">Triple Cheese – €7.99</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Add a Side</label>
+        <select class="form-select" onchange="updateSide(this)">
+          <option value="">— No side —</option>
+          <option value="Classic Fries|2.99">Classic Fries – €2.99</option>
+          <option value="Seasoned Fries|3.49">Seasoned Fries – €3.49</option>
+          <option value="Onion Rings|3.49">Onion Rings – €3.49</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Special Requests</label>
+        <textarea class="form-textarea" placeholder="Allergies, extra sauce, no pickles…"></textarea>
+      </div>
+      <button class="btn-primary" onclick="placeOrder()" style="margin-top:0.5rem">Place Order →</button>
+    </div>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div id="summaryItems">
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.35);">Your order is empty. Select items to get started.</div>
+      </div>
+      <div class="order-total" id="orderTotal" style="display:none">
+        <span>Total</span>
+        <span class="order-total-price" id="totalPrice">€0.00</span>
+      </div>
+      <p class="order-note">🚴 Free delivery on orders over €20 within Maynooth. Cash or card accepted at collection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">We'd Love to<br />Hear From You</h2>
+    <p class="section-intro">Questions, feedback, or just want to say hi? Drop us a message or come visit us in Maynooth.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-block">
+        <div class="contact-block-title">Location</div>
+        <div class="contact-block-text">Main Street, Maynooth,<br />Co. Kildare, W23 XY01</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-title">Opening Hours</div>
+        <div class="contact-block-text">
+          Monday – Thursday: 11am – 10pm<br />
+          Friday – Saturday: 11am – 11pm<br />
+          Sunday: 12pm – 9pm
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-title">Phone</div>
+        <div class="contact-block-text">+353 1 000 0000</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-title">Email</div>
+        <div class="contact-block-text">hello@budgetbuns.ie</div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <input class="contact-input" type="text" placeholder="Your Name" required />
+          <input class="contact-input" type="email" placeholder="Email Address" required />
+        </div>
+        <input class="contact-input" type="text" placeholder="Subject" />
+        <textarea class="contact-textarea" placeholder="Your message…" required></textarea>
+        <button type="submit" class="btn-primary">Send Message →</button>
+        <div id="contactSuccess" style="display:none;color:var(--warm);font-size:0.9rem;margin-top:0.5rem">✓ Message sent! We'll get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">Budget<span>Buns</span></a>
+  <span>© 2025 Budget Buns, Maynooth. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Menu tabs
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.display = card.dataset.cat === cat ? '' : 'none';
+    });
+  }
+
+  // Order logic
+  let orderItems = {};
+  function updateOrder(sel) {
+    const val = sel.value;
+    if (!val) { delete orderItems['burger']; }
+    else {
+      const [name, price] = val.split('|');
+      orderItems['burger'] = { name, price: parseFloat(price) };
+    }
+    renderSummary();
+  }
+  function updateSide(sel) {
+    const val = sel.value;
+    if (!val) { delete orderItems['side']; }
+    else {
+      const [name, price] = val.split('|');
+      orderItems['side'] = { name, price: parseFloat(price) };
+    }
+    renderSummary();
+  }
+  function renderSummary() {
+    const container = document.getElementById('summaryItems');
+    const totalEl = document.getElementById('orderTotal');
+    const priceEl = document.getElementById('totalPrice');
+    const keys = Object.keys(orderItems);
+    if (!keys.length) {
+      container.innerHTML = '<div style="font-size:0.85rem;color:rgba(255,255,255,0.35);">Your order is empty. Select items to get started.</div>';
+      totalEl.style.display = 'none';
+      return;
+    }
+    let total = 0;
+    container.innerHTML = keys.map(k => {
+      const it = orderItems[k];
+      total += it.price;
+      return `<div class="order-item"><span>${it.name}</span><span>€${it.price.toFixed(2)}</span></div>`;
+    }).join('');
+    totalEl.style.display = 'flex';
+    priceEl.textContent = '€' + total.toFixed(2);
+  }
+
+  function toggleAddress(sel) {
+    document.getElementById('addressField').style.display = sel.value === 'delivery' ? '' : 'none';
+  }
+
+  function placeOrder() {
+    if (!Object.keys(orderItems).length) {
+      alert('Please select at least one item before placing your order!');
+      return;
+    }
+    alert('🎉 Order placed! Your food will be ready in approximately 15 minutes. Thank you for choosing Budget Buns!');
+    orderItems = {};
+    renderSummary();
+    document.querySelectorAll('.form-input, .form-select, .form-textarea').forEach(el => {
+      if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else el.value = '';
+    });
+    document.getElementById('addressField').style.display = 'none';
+  }
+
+  function submitContact(e) {
+    e.preventDefault();
+    document.getElementById('contactSuccess').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { document.getElementById('contactSuccess').style.display = 'none'; }, 5000);
+  }
+</script>
+
+</body>
+</html>
